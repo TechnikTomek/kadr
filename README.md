@@ -36,3 +36,11 @@ cd desktop && mkdir -p app && cp ../app/index.html app/ && npm install && npm ru
 ```
 
 Asystent AI działa tylko w wersji Kadr otwartej w Claude. W przeglądarce i w aplikacji `.dmg` cała reszta działa normalnie.
+
+## Kadr Pro i Windows (2.2)
+
+- **Kadr Pro** (`pro/`): darmowa edycja z klatkami kluczowymi, gradacją kolorów, warstwami korekcyjnymi, maskami, trybami mieszania, EQ, limiterem, wyciszaniem muzyki pod głosem i eksportem do 4K / 60 kl./s.
+- **Windows**: instalatory `Kadr-Setup-x64.exe` i `Kadr-Pro-Setup-x64.exe` w zakładce Releases.
+- **macOS**: aplikacje są podpisane ad hoc. Jeśli system pisze, że Kadr jest „uszkodzony”, uruchom `xattr -cr /Applications/Kadr.app`.
+
+Buildy robi `.github/workflows/build.yml` (macOS i Windows × Kadr i Kadr Pro).

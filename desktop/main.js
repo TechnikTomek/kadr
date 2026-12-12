@@ -8,7 +8,8 @@ function createWindow() {
     minWidth: 1000,
     minHeight: 680,
     backgroundColor: '#0d0f12',
-    title: 'Kadr',
+    title: app.getName(),
+    autoHideMenuBar: process.platform !== 'darwin',
     webPreferences: { contextIsolation: true, sandbox: true }
   });
   win.loadFile(path.join(__dirname, 'app', 'index.html'));

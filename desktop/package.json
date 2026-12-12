@@ -1,13 +1,14 @@
 {
   "name": "kadr",
   "productName": "Kadr",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Kadr – edytor wideo",
   "author": "TechnikTomek",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --mac dmg --arm64 --x64 --publish never"
+    "dist:mac": "electron-builder --mac dmg --arm64 --x64 --publish never",
+    "dist:win": "electron-builder --win nsis --x64 --publish never"
   },
   "devDependencies": {
     "electron": "33.2.1",
@@ -17,13 +18,28 @@
     "appId": "io.github.techniktomek.kadr",
     "productName": "Kadr",
     "files": ["main.js", "app/**/*"],
-    "artifactName": "Kadr-${arch}.${ext}",
+    "afterPack": "./adhoc-sign.js",
+    "icon": "build/icon.png",
     "mac": {
       "category": "public.app-category.video",
       "icon": "build/icon.png",
       "identity": null,
+      "artifactName": "Kadr-${arch}.${ext}",
       "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }]
     },
-    "dmg": { "title": "Kadr ${version}" }
+    "dmg": { "title": "Kadr ${version}" },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [{ "target": "nsis", "arch": ["x64"] }]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kadr",
+      "artifactName": "Kadr-Setup-${arch}.${ext}"
+    }
   }
 }

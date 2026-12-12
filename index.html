@@ -75,24 +75,36 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 @media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.feat div{border-right:0!important;border-bottom:1px solid var(--ln)!important}.feat div:last-child{border-bottom:0!important}.steps,.split{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links a.hide{display:none}.mark{display:none}}
 @media(max-width:520px){nav .links{gap:12px}section{padding:64px 0}.btn{width:100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.btn.gold{background:linear-gradient(90deg,#ffd23e,#ff5b2e);color:#0d0f12;border-color:transparent;font-weight:700}
+.btn.gold small{color:#3a2408}
+#pro{background:linear-gradient(180deg,rgba(255,210,62,.05),transparent 60%);border-top:1px solid rgba(255,210,62,.25)}
+#pro .tag i{background:#ffd23e}
+.cmp{width:100%;border-collapse:collapse;margin:40px 0 28px;font-size:15px}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--ln,#232931);text-align:center}
+.cmp th:first-child,.cmp td:first-child{text-align:left;color:#aab3bd}
+.cmp th{font:600 13px var(--mono,monospace);letter-spacing:.05em;text-transform:uppercase}
+.cmp th:last-child{color:#ffd23e}
+@media(max-width:600px){.cmp{font-size:13px}.cmp th,.cmp td{padding:9px 6px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
  <a class="brand" href="#"><img src="assets/icon-256.png" alt="">KADR</a>
- <div class="links"><a class="hide" href="#funkcje">Funkcje</a><a class="hide" href="#mac">Mac</a><a href="app/">Edytor</a><a href="https://github.com/TechnikTomek/kadr">GitHub</a></div>
+ <div class="links"><a class="hide" href="#funkcje">Funkcje</a><a class="hide" href="#pro">Pro</a><a class="hide" href="#instalacja">Instalacja</a><a href="app/">Edytor</a><a href="https://github.com/TechnikTomek/kadr">GitHub</a></div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
- <span class="tag"><i></i>wersja 2.1 · darmowy</span>
+ <span class="tag"><i></i>wersja 2.2 · darmowy · Mac i Windows</span>
  <h1>Edytor wideo, który montuje jak profesjonalista</h1>
- <p class="lead">Kadr działa w przeglądarce i jako aplikacja na Maca. Masz w nim oś czasu, animowane napisy, intra, przejścia i efekty, które przeciągasz prosto na klip. Twoje pliki nie opuszczają komputera.</p>
+ <p class="lead">Kadr działa w przeglądarce i jako aplikacja na Maca i Windows. Masz w nim oś czasu, animowane napisy, intra, przejścia i efekty, które przeciągasz prosto na klip. Twoje pliki nie opuszczają komputera.</p>
  <div class="cta">
   <a class="btn pri" href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-arm64.dmg"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Pobierz na Maca<small>Apple Silicon</small></a>
+  <a class="btn pri" href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-Setup-x64.exe"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Pobierz na Windows<small>.exe</small></a>
   <a class="btn" href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-x64.dmg">Mac z procesorem Intel<small>.dmg</small></a>
+  <a class="btn gold" href="#pro">Kadr Pro<small>za darmo</small></a>
   <a class="btn" href="app/"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 8h18"/></svg>Otwórz w przeglądarce</a>
  </div>
- <p class="meta">macOS 11+ · Chrome, Edge, Firefox, Safari · eksport MP4 / WebM do 1080p</p>
+ <p class="meta">macOS 11+ · Windows 10/11 · Chrome, Edge, Firefox, Safari · eksport MP4 / WebM do 1080p</p>
  <div class="shot">
   <div class="bar"><i></i><i></i><i></i><span>Kadr — Mój film</span></div>
   <img src="assets/screenshot.jpg" alt="Okno Kadru: biblioteka efektów po lewej, podgląd kadru na środku, właściwości po prawej i oś czasu z ścieżkami tekstu, grafiki, wideo i audio na dole" width="2880" height="1800">
@@ -121,13 +133,52 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
  </div>
 </div></section>
 
-<section id="mac"><div class="wrap">
+<section id="pro"><div class="wrap">
+ <span class="tag"><i></i>KADR PRO · darmowy</span>
+ <h2>Kadr Pro: narzędzia z profesjonalnych montażówek</h2>
+ <p class="sub">Ta sama aplikacja, ale z panelem Pro. Wybierz ją, jeśli robisz color grading, animujesz parametry albo eksportujesz w 4K.</p>
+ <div class="feat">
+  <div><b>KLATKI KLUCZOWE</b><h3>Animuj każdy parametr</h3><p>Pozycja, skala, obrót, krycie, jasność, temperatura i rozmiar napisu. Kliknij ◆ przy suwaku, przesuń głowicę i zmień wartość.</p></div>
+  <div><b>KOLOR</b><h3>Gradacja jak w kinie</h3><p>Temperatura, odcień, lift, gamma, gain i obrót barwy. Gotowe looki: kinowy, film 35 mm, zimny thriller, bleach bypass.</p></div>
+  <div><b>WARSTWY</b><h3>Warstwy korekcyjne</h3><p>Jeden klip zmienia kolor wszystkiego pod spodem. Przytnij go, zamaskuj albo wycisz przejściem.</p></div>
+  <div><b>KOMPOZYCJA</b><h3>Maski i tryby mieszania</h3><p>Koło, prostokąt, podzielony ekran i odwracanie maski. 10 trybów: rozjaśnienie, mnożenie, nakładka i inne.</p></div>
+  <div><b>DŹWIĘK</b><h3>Mikser z EQ</h3><p>Trzypasmowy korektor na klipie, limiter na wyjściu i automatyczne wyciszanie muzyki pod głosem.</p></div>
+  <div><b>EKSPORT</b><h3>4K, 60 kl./s, fragmenty</h3><p>Rozdzielczość do 2160p, 24/25/30/60 kl./s, własny bitrate oraz eksport odcinka między znacznikami.</p></div>
+ </div>
+ <table class="cmp">
+  <thead><tr><th></th><th>Kadr</th><th>Kadr Pro</th></tr></thead>
+  <tbody>
+   <tr><td>Oś czasu, napisy, intra, efekty, AI</td><td>✓</td><td>✓</td></tr>
+   <tr><td>Klatki kluczowe</td><td>–</td><td>✓</td></tr>
+   <tr><td>Gradacja kolorów i warstwy korekcyjne</td><td>–</td><td>✓</td></tr>
+   <tr><td>Maski i tryby mieszania</td><td>–</td><td>✓</td></tr>
+   <tr><td>EQ, limiter, wyciszanie muzyki pod głosem</td><td>–</td><td>✓</td></tr>
+   <tr><td>Eksport</td><td>do 1080p, 30 kl./s</td><td>do 4K, 60 kl./s</td></tr>
+   <tr><td>Cena</td><td>0 zł</td><td>0 zł</td></tr>
+  </tbody>
+ </table>
+ <div class="cta">
+  <a class="btn gold" href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-Pro-arm64.dmg">Kadr Pro na Maca<small>Apple Silicon</small></a>
+  <a class="btn gold" href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-Pro-Setup-x64.exe">Kadr Pro na Windows<small>.exe</small></a>
+  <a class="btn" href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-Pro-x64.dmg">Mac Intel<small>.dmg</small></a>
+  <a class="btn" href="pro/">Kadr Pro w przeglądarce</a>
+ </div>
+</div></section>
+
+<section id="instalacja"><div class="wrap">
  <h2>Instalacja na Macu</h2>
- <p class="sub">Aplikacja nie ma płatnego podpisu Apple, dlatego za pierwszym razem macOS zapyta, czy na pewno chcesz ją otworzyć.</p>
+ <p class="sub">Aplikacja nie ma płatnego podpisu Apple, dlatego za pierwszym razem macOS zapyta, czy na pewno chcesz ją otworzyć. Edycję Pro instalujesz tak samo.</p>
  <div class="steps">
   <div><h3>Pobierz .dmg</h3><p><a href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-arm64.dmg">Kadr-arm64.dmg</a> dla Maców M1, M2, M3 i M4 albo <a href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-x64.dmg">Kadr-x64.dmg</a> dla Maców z procesorem Intel.</p></div>
   <div><h3>Przeciągnij do Aplikacji</h3><p>Otwórz plik .dmg i przeciągnij ikonę Kadru do folderu Aplikacje.</p></div>
-  <div><h3>Zezwól na otwarcie</h3><p>Jeśli macOS zablokuje aplikację, otwórz Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to. Możesz też wpisać w Terminalu:</p><pre>xattr -dr com.apple.quarantine /Applications/Kadr.app</pre></div>
+  <div><h3>Zezwól na otwarcie</h3><p>Jeśli macOS zablokuje aplikację, otwórz Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to. Jeśli macOS pisze, że aplikacja jest „uszkodzona”, wpisz w Terminalu:</p><pre>xattr -cr /Applications/Kadr.app</pre></div>
+ </div>
+ <h2 style="margin-top:56px">Instalacja na Windows</h2>
+ <p class="sub">Instalator nie ma płatnego certyfikatu, więc Windows może raz ostrzec o nieznanym wydawcy.</p>
+ <div class="steps">
+  <div><h3>Pobierz instalator</h3><p><a href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-Setup-x64.exe">Kadr-Setup-x64.exe</a> albo <a href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-Pro-Setup-x64.exe">Kadr-Pro-Setup-x64.exe</a>. Windows 10 i 11, 64 bity.</p></div>
+  <div><h3>Przejdź przez SmartScreen</h3><p>Gdy pojawi się „System Windows ochronił ten komputer”, kliknij Więcej informacji → Uruchom mimo to.</p></div>
+  <div><h3>Zainstaluj</h3><p>Wybierz folder i gotowe. Skrót pojawi się na pulpicie i w menu Start, a filmy zapiszą się w folderze Wideo.</p></div>
  </div>
 </div></section>
 
@@ -137,18 +188,18 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <p class="sub" style="margin-bottom:0">Klawiatura w stylu profesjonalnych montażówek. Każdą akcję znajdziesz też w palecie poleceń.</p>
  </div>
  <div class="keys">
-  <kbd>⌘K</kbd><span>paleta poleceń</span>
+  <kbd>⌘K / Ctrl+K</kbd><span>paleta poleceń</span>
   <kbd>Spacja</kbd><span>odtwórz / pauza</span>
   <kbd>J K L</kbd><span>sekunda wstecz / pauza / sekunda naprzód</span>
   <kbd>S</kbd><span>podziel klip w miejscu głowicy</span>
   <kbd>M</kbd><span>znacznik</span>
   <kbd>⇧ Delete</kbd><span>usuń i zamknij lukę</span>
-  <kbd>⌘E</kbd><span>eksport filmu</span>
+  <kbd>⌘E / Ctrl+E</kbd><span>eksport filmu</span>
  </div>
 </div></section>
 
 <footer><div class="wrap">
- <span>KADR 2.1</span><a href="app/">Edytor w przeglądarce</a><a href="https://github.com/TechnikTomek/kadr/releases">Wydania</a><a href="https://github.com/TechnikTomek/kadr">Kod na GitHubie</a>
+ <span>KADR 2.2</span><a href="pro/">Kadr Pro</a><a href="app/">Edytor w przeglądarce</a><a href="https://github.com/TechnikTomek/kadr/releases">Wydania</a><a href="https://github.com/TechnikTomek/kadr">Kod na GitHubie</a>
 </div></footer>
 </body>
 </html>
