@@ -803,7 +803,13 @@ const INTRO={
 
 
 /* ---------- PRO: keyframes, grading, masks, blend ---------- */
-const PRO=document.documentElement.dataset.edition==='pro';
+/* Kadr Pro licence. Checked in the browser only: the code is stored as a SHA-256 hash, not in plain text. */
+const LIC_KEY='kadr.lic',LIC_HASH='f7d85b3b2b65aab73744d0e5bde519dc7a8f22f66f1f2c9a70348d74efcd4292';
+/* Link to the payment page (Stripe, Gumroad, Lemon Squeezy...). Empty = sales not open yet. */
+const BUY_URL='';
+const PRO=(()=>{try{return localStorage.getItem(LIC_KEY)===LIC_HASH}catch(e){return false}})();
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function activatePro(code){let h='';try{h=await sha256(String(code||'').trim().toLowerCase())}catch(e){return 'Ta przeglądarka nie potrafi sprawdzić kodu'}if(h!==LIC_HASH)return 'Nieprawidłowy kod';try{localStorage.setItem(LIC_KEY,h)}catch(e){return 'Nie udało się zapisać licencji'}setTimeout(()=>location.reload(),900);return 'Kadr Pro aktywny. Przeładowuję…'}
 const MAC=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent);
 const KB=s=>MAC?s:String(s).replace(/⇧⌘/g,'Ctrl+Shift+').replace(/⌘/g,'Ctrl+').replace(/⇧/g,'Shift+');
 const SAVEDIR=MAC?'~/Movies/Kadr':'~/Videos/Kadr';
@@ -1236,12 +1242,22 @@ $('#p-pro').innerHTML=PRO?`<p class="note">Narzędzia edycji Kadr Pro. Gradacje,
  <label class="f"><span>Wyciszanie muzyki pod głosem<output id="duckv">0 dB</output></span><input type="range" id="duck" min="0" max="24" step="1" value="0"></label>
  <p class="note">Muzyka na ścieżce A2 cichnie, gdy gra głos na A1 albo dźwięk z wideo.</p>
  <label class="f ck"><input type="checkbox" id="limb" checked>Limiter na wyjściu (bez przesterów)</label>
- <h3>Eksport Pro</h3><p class="note">2K i 4K, 24/25/30/60 kl./s, własny bitrate i eksport fragmentu: między znacznikami albo samego zaznaczonego klipu.</p>`
-:`<div class="teaser"><h3 style="margin-top:0">Kadr Pro</h3><p class="note">Darmowa edycja Pro dodaje narzędzia z profesjonalnych montażówek:</p>
+ <h3>Eksport Pro</h3><p class="note">2K i 4K, 24/25/30/60 kl./s, własny bitrate i eksport fragmentu: między znacznikami albo samego zaznaczonego klipu.</p>
+ <h3>Licencja</h3><p class="note">Kadr Pro jest aktywny na tym urządzeniu.</p><button class="btn" id="licoff" style="width:100%">Dezaktywuj licencję</button>`
+:`<div class="teaser"><h3 style="margin-top:0">Kadr Pro</h3><p class="note">Płatne rozszerzenie z narzędziami z profesjonalnych montażówek:</p>
  <ul><li>klatki kluczowe z płynnym przejściem</li><li>gradacja kolorów: temperatura, lift, gamma, gain</li><li>warstwy korekcyjne</li><li>maski i tryby mieszania</li><li>korektor EQ, limiter, wyciszanie muzyki pod głosem</li><li>eksport 2K i 4K, 60 kl./s, fragmenty</li></ul>
- <a class="btn pri" href="https://techniktomek.github.io/kadr/pro/" target="_blank" rel="noopener" style="width:100%;justify-content:center">Otwórz Kadr Pro</a></div>`;
+ <button class="btn pri" id="buyb" style="width:100%;justify-content:center">Kup Kadr Pro</button></div>
+ <h3 style="margin-top:20px">Masz kod?</h3>
+ <label class="f"><span>Kod licencji</span><input id="licin" autocomplete="off" spellcheck="false" placeholder="wpisz kod"></label>
+ <button class="btn" id="licgo" style="width:100%">Aktywuj Pro</button><p class="note" id="licmsg" role="status"></p>`;
+if(!PRO){
+ $('#buyb').onclick=()=>{if(BUY_URL)window.open(BUY_URL,'_blank','noopener');else{$('#licmsg').textContent='Sprzedaż Kadr Pro rusza wkrótce. Jeśli masz już kod, wpisz go powyżej.'}};
+ const go=async()=>{$('#licgo').disabled=true;const m=await activatePro($('#licin').value);$('#licmsg').textContent=m;toast(m);$('#licgo').disabled=false};
+ $('#licgo').onclick=go;$('#licin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};
+}
 if(PRO){
  $('#ed').textContent='PRO';$('#ed').classList.add('pro');
+ $('#licoff').onclick=()=>{if(!confirm('Dezaktywować Kadr Pro na tym urządzeniu?'))return;try{localStorage.removeItem(LIC_KEY)}catch(e){}location.reload()};
  $('#adjb').onclick=()=>{const c=addAdj(T);sel=c.id;commit();refresh();toast('Dodano warstwę korekcyjną')};
  $('#p-pro').addEventListener('click',e=>{const b=e.target.closest('[data-grade],[data-mask],[data-blend]');if(b)toast(applyFx(sel&&byId(sel),b.dataset))});
  $('#duck').oninput=e=>{S.duck=+e.target.value;$('#duckv').textContent=S.duck+' dB';syncMedia(playing)};$('#duck').onchange=()=>commit();
@@ -1249,6 +1265,7 @@ if(PRO){
 }
 function proSync(){if(!PRO)return;$('#duck').value=S.duck||0;$('#duckv').textContent=(S.duck||0)+' dB';$('#limb').checked=S.limiter!==false;setLim()}
 if(!MAC)$$('kbd').forEach(k=>k.textContent=KB(k.textContent));
+if(location.hash==='#pro')setTab('pro');
 $$(FXSEL,$('#side')).forEach(b=>b.draggable=true);
 $('#tside').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;tside=v;$$('#tside button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
 function fxNote(){const c=sel&&byId(sel);$('#fxnote').textContent=c?`Cel: ${KN[c.kind]} „${label(c).slice(0,30)}”`:'Brak zaznaczonego klipu.'}
@@ -1312,6 +1329,7 @@ function cmds(){const c=sel&&byId(sel);return [
  ...(c&&isVis(c)?[...FILTERS.map(([k,n])=>['Filtr: '+n,'FX',()=>{c.filter=k;commit();refresh()}]),...MOTS.map(([k,n])=>['Ruch kamery: '+n,'FX',()=>{c.mot=k;commit();refresh()}]),...IFX.map(([k,n])=>['Przełącz: '+n,'FX',()=>{c[k]=!c[k];commit();refresh()}])]:[]),
  ...(c&&isMedia(c)?[.5,1,2].map(v=>['Prędkość '+v+'×','SPD',()=>{setSpeed(c,v);commit();refresh()}]):[]),
  ...(PRO?[['Dodaj warstwę korekcyjną','PRO',()=>$('#adjb').click()],...GRADES.map(([k,n])=>['Gradacja: '+n,'PRO',()=>toast(applyFx(sel&&byId(sel),{grade:k}))]),...MASKS.map(([k,n])=>['Maska: '+n,'PRO',()=>toast(applyFx(sel&&byId(sel),{mask:k}))])]:[]),
+ ...(PRO?[]:[['Kup lub aktywuj Kadr Pro','PRO',()=>{setTab('pro');$('#licin')?.focus()}]]),
  ...['media','text','gfx','intro','fx','ai','pro'].map(t=>['Pokaż panel: '+$(`[data-tab=${t}]`).textContent,'',()=>setTab(t)])
 ]}
 function renderPal(){const q=palq.value.trim().toLowerCase();palList=cmds().filter(c=>!q||c[0].toLowerCase().includes(q));if(q)palList.push(['Zapytaj asystenta AI: „'+palq.value.trim()+'”','AI',()=>{setTab('ai');$('#aiq').value=palq.value.trim();ask()}]);palI=Math.min(palI,Math.max(0,palList.length-1));
@@ -1331,7 +1349,7 @@ $('#expb').onclick=()=>{if(exporting)return;pause();
  if(!projDur()){toast('Projekt jest pusty');return}
  exb.innerHTML=`<h2>Eksport</h2><p class="note">Film nagrywa się w czasie rzeczywistym, więc eksport trwa tyle, ile film: ${tc(projDur())}. Nie przełączaj w tym czasie karty ani okna.</p>
  <div class="kv"><span>KADR</span><span>${S.aspect}</span><span>KLATKI</span><span>${Math.round(projDur()*FPS)} @ ${FPS} FPS</span><span>FORMAT</span><span>${typeof MediaRecorder!=='undefined'&&MediaRecorder.isTypeSupported('video/mp4')?'MP4 (H.264)':'WEBM'}</span><span>ZAPIS</span><span>${inApp?SAVEDIR:'plik do pobrania'}</span></div>
- <label class="f"><span>Rozdzielczość</span><select id="exq"><option value="720">720p</option><option value="1080" selected>1080p</option>${PRO?'<option value="1440">1440p (2K)</option><option value="2160">2160p (4K)</option>':''}</select></label>
+ <label class="f"><span>Rozdzielczość</span><select id="exq"><option value="720">720p</option><option value="1080" selected>1080p</option>${PRO?'<option value="1440">1440p (2K)</option><option value="2160">2160p (4K)</option>':'<option disabled>1440p / 4K · Kadr Pro</option>'}</select></label>
  ${PRO?`<div class="row2"><label class="f"><span>Klatki na sekundę</span><select id="exf"><option>24</option><option>25</option><option selected>30</option><option>60</option></select></label><label class="f"><span>Bitrate</span><select id="exbr"><option value="0">Automatyczny</option><option value="8">8 Mb/s</option><option value="16">16 Mb/s</option><option value="40">40 Mb/s</option><option value="80">80 Mb/s</option></select></label></div>
  <label class="f"><span>Zakres</span><select id="exr"><option value="all">Cały film</option>${S.markers.length>=2?`<option value="mk">Między znacznikami ${tc(S.markers[0])} a ${tc(S.markers[1])}</option>`:''}${sel&&byId(sel)?'<option value="sel">Tylko zaznaczony klip</option>':''}</select></label>`:''}
  <div class="acts2"><button class="btn" id="exc">Anuluj</button><button class="btn pri" id="exs">Rozpocznij eksport</button></div>`;

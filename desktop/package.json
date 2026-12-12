@@ -1,7 +1,7 @@
 {
   "name": "kadr",
   "productName": "Kadr",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Kadr – edytor wideo",
   "author": "TechnikTomek",
   "main": "main.js",
@@ -17,7 +17,10 @@
   "build": {
     "appId": "io.github.techniktomek.kadr",
     "productName": "Kadr",
-    "files": ["main.js", "app/**/*"],
+    "files": [
+      "main.js",
+      "app/**/*"
+    ],
     "afterPack": "./adhoc-sign.js",
     "icon": "build/icon.png",
     "mac": {
@@ -25,12 +28,29 @@
       "icon": "build/icon.png",
       "identity": null,
       "artifactName": "Kadr-${arch}.${ext}",
-      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }]
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
     },
-    "dmg": { "title": "Kadr ${version}" },
+    "dmg": {
+      "title": "Kadr ${version}"
+    },
     "win": {
       "icon": "build/icon.png",
-      "target": [{ "target": "nsis", "arch": ["x64"] }]
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
     },
     "nsis": {
       "oneClick": false,

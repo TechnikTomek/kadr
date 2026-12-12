@@ -15,7 +15,6 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-latest, windows-latest]
-        edition: [free, pro]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -24,10 +23,7 @@ jobs:
           node-version: 20
       - name: Copy the editor into the app
         shell: bash
-        run: |
-          mkdir -p desktop/app
-          if [ "${{ matrix.edition }}" = pro ]; then cp pro/index.html desktop/app/index.html; else cp app/index.html desktop/app/index.html; fi
-          node desktop/edition.js ${{ matrix.edition }}
+        run: mkdir -p desktop/app && cp app/index.html desktop/app/index.html
       - name: Install
         working-directory: desktop
         run: npm install
@@ -36,7 +32,11 @@ jobs:
         working-directory: desktop
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
-        run: npm run dist:mac
+        # hdiutil sometimes cannot detach the DMG while Spotlight/XProtect scan it: turn indexing off and retry.
+        run: |
+          sudo mdutil -a -i off || true
+          for i in 1 2 3; do npm run dist:mac && exit 0; echo "retry $i"; rm -rf dist; sleep 10; done
+          exit 1
       - name: Build Windows installer
         if: runner.os == 'Windows'
         working-directory: desktop
@@ -45,7 +45,7 @@ jobs:
         run: npm run dist:win
       - uses: actions/upload-artifact@v4
         with:
-          name: kadr-${{ matrix.os }}-${{ matrix.edition }}
+          name: kadr-${{ matrix.os }}
           path: |
             desktop/dist/*.dmg
             desktop/dist/*.exe
@@ -72,15 +72,15 @@ jobs:
           target_commitish: ${{ github.sha }}
           make_latest: true
           body: |
-            Kadr ${{ steps.v.outputs.version }}: edycja zwykła i Pro, na macOS i Windows.
+            Kadr ${{ steps.v.outputs.version }} na macOS i Windows. Kadr Pro odblokowujesz kodem licencji w zakładce Pro.
 
             **macOS**
-            - Kadr-arm64.dmg / Kadr-Pro-arm64.dmg: Maki z procesorem Apple (M1–M4)
-            - Kadr-x64.dmg / Kadr-Pro-x64.dmg: Maki z procesorem Intel
+            - Kadr-arm64.dmg: Maki z procesorem Apple (M1–M4)
+            - Kadr-x64.dmg: Maki z procesorem Intel
             - Aplikacja jest podpisana ad hoc (bez płatnego certyfikatu Apple). Pierwsze uruchomienie: prawy klik na aplikacji → Otwórz, albo Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to.
-            - Jeśli macOS pisze, że aplikacja jest „uszkodzona”, wpisz w Terminalu: `xattr -cr /Applications/Kadr.app` (lub `"/Applications/Kadr Pro.app"`).
+            - Jeśli macOS pisze, że aplikacja jest „uszkodzona”, wpisz w Terminalu: `xattr -cr /Applications/Kadr.app`.
 
             **Windows 10/11**
-            - Kadr-Setup-x64.exe / Kadr-Pro-Setup-x64.exe
+            - Kadr-Setup-x64.exe
             - SmartScreen może ostrzec o nieznanym wydawcy: kliknij „Więcej informacji” → „Uruchom mimo to”.
           files: out/*
