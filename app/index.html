@@ -106,10 +106,10 @@ aside{background:var(--p);display:flex;flex-direction:column;overflow:hidden}
 .tabs button[aria-selected=true]{color:var(--ink);border-left-color:var(--acc);background:linear-gradient(90deg,rgba(61,123,255,.14),transparent)}
 .tabs button[aria-selected=true] .ico{color:var(--acc)}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px}
-.tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);padding:10px 4px 8px;font-size:11.5px;line-height:1.2;text-align:center;color:var(--ink)}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;background:var(--p2);border:1px solid var(--ln);border-radius:var(--r);padding:10px 2px 8px;font-size:11px;line-height:1.2;text-align:center;color:var(--ink)}
 .tile .ico{width:22px;height:22px;color:var(--dim)}
 .tile:hover{border-color:var(--acc)}.tile:hover .ico{color:var(--acc)}
-.tile>span{overflow-wrap:anywhere}
+.tile>span{overflow-wrap:break-word;hyphens:auto;max-width:100%}
 .tile small{font:10px var(--mono);color:var(--dim)}
 .fth{display:block;width:100%;aspect-ratio:16/10;border-radius:3px;background:radial-gradient(circle at 30% 35%,rgba(255,255,255,.55),transparent 32%),linear-gradient(135deg,#ff7a45 0%,#ffd23f 30%,#3ddc97 55%,#3d7bff 80%,#8b5cf6 100%)}
 .tile.flt{padding:4px 4px 7px}
