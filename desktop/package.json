@@ -1,7 +1,7 @@
 {
   "name": "kadr",
   "productName": "Kadr",
-  "version": "2.4.1",
+  "version": "2.5.0",
   "description": "Kadr – edytor wideo",
   "author": "TechnikTomek",
   "main": "main.js",

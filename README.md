@@ -37,6 +37,13 @@ cd desktop && mkdir -p app && cp ../app/index.html app/ && npm install && npm ru
 
 Asystent AI działa tylko w wersji Kadr otwartej w Claude. W przeglądarce i w aplikacji `.dmg` cała reszta działa normalnie.
 
+## Śledzenie postaci i hologramy (2.5)
+
+- Zakładka Hologram: zaznacz klip wideo, obrysuj postać w podglądzie i kliknij Śledź. Ruch liczy się w przeglądarce (dopasowanie wzorca w odcieniach szarości, w przód i w tył od klatki startowej), bez wysyłania filmu.
+- Hologramy: Pierścień, Skaner, Panel HUD i Etykieta, ze świeceniem, migotaniem i liniami skanu. Dodane przy zaznaczonym klipie ze śledzeniem jadą za postacią przez cały klip i skalują się razem z nią.
+- Każdy kształt i napis ma w panelu właściwości pole „Podążaj za postacią”; X i Y to wtedy przesunięcie od środka postaci.
+- Edycja intra: czcionka, kolor i rozmiar tytułu, krycie tła (intro na ścieżce Nakładka pokaże film pod spodem), tempo animacji i logo z biblioteki w wybranym rogu. Kliknięcie szablonu przy zaznaczonym intrze zamienia szablon, podwójne kliknięcie intra na osi czasu otwiera edycję.
+
 ## Interfejs w stylu CapCut (2.4)
 
 - Pionowy pasek kategorii po lewej: Media, Audio, Tekst, Naklejki, Intro, Efekty, Pro, AI.

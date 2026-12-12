@@ -212,6 +212,26 @@
       "send": {
         "id": "2837",
         "commonName": "sent"
+      },
+      "track": {
+        "id": "IQBt2RI09i-M",
+        "commonName": "hologram"
+      },
+      "holo-ring": {
+        "id": "10601",
+        "commonName": "radar"
+      },
+      "holo-scan": {
+        "id": "24921",
+        "commonName": "accuracy"
+      },
+      "holo-label": {
+        "id": "3396",
+        "commonName": "center-direction"
+      },
+      "track-box": {
+        "id": "2244",
+        "commonName": "walking"
       }
     }
   }
