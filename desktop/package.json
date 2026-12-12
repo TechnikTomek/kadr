@@ -1,0 +1,28 @@
+{
+  "name": "kadr",
+  "productName": "Kadr",
+  "version": "2.1.0",
+  "description": "Kadr – edytor wideo",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac dmg --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "io.github.techniktomek.kadr",
+    "productName": "Kadr",
+    "files": ["main.js", "app/**/*"],
+    "artifactName": "Kadr-${arch}.${ext}",
+    "mac": {
+      "category": "public.app-category.video",
+      "icon": "build/icon.png",
+      "identity": null,
+      "target": [{ "target": "dmg", "arch": ["arm64", "x64"] }]
+    },
+    "dmg": { "title": "Kadr ${version}" }
+  }
+}

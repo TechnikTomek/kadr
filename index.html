@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kadr — edytor wideo</title>
+<meta name="description" content="Kadr to darmowy edytor wideo w przeglądarce i na Maca: oś czasu, animowane napisy, intra, przejścia, efekty i eksport do MP4.">
+<meta property="og:title" content="Kadr — edytor wideo">
+<meta property="og:description" content="Montaż w przeglądarce i na Maca: napisy karaoke, intra, przejścia, green screen i eksport do MP4.">
+<meta property="og:image" content="https://techniktomek.github.io/kadr/assets/og.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07080a;--p:#0d0f12;--p2:#13161a;--ln:#1f242a;--ln2:#2c333b;--ink:#e6eaee;--dim:#8a939c;--acc:#3d7bff;--hot:#ff5b2e;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(20px,4vw)}
+nav{position:sticky;top:0;z-index:10;background:rgba(7,8,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:700 16px var(--mono);letter-spacing:.04em;text-decoration:none}
+.brand img{width:30px;height:30px}
+nav .links{display:flex;gap:20px;margin-left:auto;font:500 14px var(--mono)}
+nav .links a{text-decoration:none;color:var(--dim)}
+nav .links a:hover{color:var(--ink)}
+.hero{position:relative;padding:72px 0 0;background:linear-gradient(rgba(61,123,255,.05) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(61,123,255,.05) 1px,transparent 1px) 0 0/32px 32px}
+.tag{display:inline-flex;gap:8px;align-items:center;font:600 13px var(--mono);color:var(--acc);border:1px solid #1d3a75;border-radius:4px;padding:4px 10px;margin-bottom:22px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--hot);display:inline-block}
+h1{font:800 clamp(38px,5.4vw,64px)/1.04 Inter,sans-serif;letter-spacing:-.025em;margin:0 0 20px;max-width:15ch}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--dim);max-width:58ch;margin:0 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:6px;border:1px solid var(--ln2);background:var(--p2);text-decoration:none;font:600 15px Inter,sans-serif}
+.btn:hover{border-color:#47515c;background:#181c21}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:#5a8fff}
+.btn small{font:500 12px var(--mono);opacity:.75}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.meta{font:13px var(--mono);color:var(--dim);margin:0 0 48px}
+.shot{position:relative;border:1px solid var(--ln2);border-radius:10px 10px 0 0;border-bottom:0;overflow:hidden;box-shadow:0 -10px 80px rgba(61,123,255,.14)}
+.shot .bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:var(--p);border-bottom:1px solid var(--ln);font:12px var(--mono);color:var(--dim)}
+.shot .bar i{width:11px;height:11px;border-radius:50%;background:#2c333b}
+.shot .bar span{margin-left:auto}
+.shot img{display:block;width:100%;height:auto}
+.mark{position:absolute;font:600 12px var(--mono);color:#000;background:var(--hot);padding:3px 8px;border-radius:3px;white-space:nowrap}
+.mark::before{content:"";position:absolute;width:1px;height:28px;background:var(--hot);left:12px;top:100%}
+section{padding:96px 0;border-top:1px solid var(--ln)}
+h2{font:800 clamp(30px,3.6vw,44px)/1.08 Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+.sub{color:var(--dim);max-width:62ch;margin:0 0 44px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ln);border-radius:10px;overflow:hidden}
+.feat div{padding:28px 26px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);background:var(--p)}
+.feat div:nth-child(3n){border-right:0}
+.feat div:nth-last-child(-n+3){border-bottom:0}
+.feat b{display:block;font:700 13px var(--mono);color:var(--acc);margin-bottom:12px}
+.feat h3{font:700 20px/1.25 Inter,sans-serif;margin:0 0 8px}
+.feat p{margin:0;color:var(--dim);font-size:16px}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:56px}
+.big div{border-top:2px solid var(--acc);padding-top:14px}
+.big strong{display:block;font:700 clamp(34px,4vw,48px)/1 var(--mono);margin-bottom:6px}
+.big span{color:var(--dim);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s}
+.steps div{background:var(--p);border:1px solid var(--ln);border-radius:10px;padding:26px}
+.steps div::before{counter-increment:s;content:"0" counter(s);display:block;font:700 13px var(--mono);color:var(--hot);margin-bottom:14px}
+.steps h3{margin:0 0 8px;font-size:19px}
+.steps p{margin:0;color:var(--dim);font-size:16px}
+pre{background:var(--p2);border:1px solid var(--ln2);border-radius:6px;padding:12px 14px;font:13px var(--mono);overflow-x:auto;margin:14px 0 0;color:#a9c4ff}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:16px}
+.keys kbd{font:600 13px var(--mono);border:1px solid var(--ln2);background:var(--p2);border-radius:4px;padding:3px 9px;justify-self:start}
+.keys span{color:var(--dim)}
+footer{border-top:1px solid var(--ln);padding:36px 0;font:13px var(--mono);color:var(--dim)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+@media(max-width:900px){.feat{grid-template-columns:minmax(0,1fr)}.feat div{border-right:0!important;border-bottom:1px solid var(--ln)!important}.feat div:last-child{border-bottom:0!important}.steps,.split{grid-template-columns:minmax(0,1fr)}.big{grid-template-columns:repeat(2,minmax(0,1fr))}nav .links a.hide{display:none}.mark{display:none}}
+@media(max-width:520px){nav .links{gap:12px}section{padding:64px 0}.btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="brand" href="#"><img src="assets/icon-256.png" alt="">KADR</a>
+ <div class="links"><a class="hide" href="#funkcje">Funkcje</a><a class="hide" href="#mac">Mac</a><a href="app/">Edytor</a><a href="https://github.com/TechnikTomek/kadr">GitHub</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <span class="tag"><i></i>wersja 2.1 · darmowy</span>
+ <h1>Edytor wideo, który montuje jak profesjonalista</h1>
+ <p class="lead">Kadr działa w przeglądarce i jako aplikacja na Maca. Masz w nim oś czasu, animowane napisy, intra, przejścia i efekty, które przeciągasz prosto na klip. Twoje pliki nie opuszczają komputera.</p>
+ <div class="cta">
+  <a class="btn pri" href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-arm64.dmg"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Pobierz na Maca<small>Apple Silicon</small></a>
+  <a class="btn" href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-x64.dmg">Mac z procesorem Intel<small>.dmg</small></a>
+  <a class="btn" href="app/"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 8h18"/></svg>Otwórz w przeglądarce</a>
+ </div>
+ <p class="meta">macOS 11+ · Chrome, Edge, Firefox, Safari · eksport MP4 / WebM do 1080p</p>
+ <div class="shot">
+  <div class="bar"><i></i><i></i><i></i><span>Kadr — Mój film</span></div>
+  <img src="assets/screenshot.jpg" alt="Okno Kadru: biblioteka efektów po lewej, podgląd kadru na środku, właściwości po prawej i oś czasu z ścieżkami tekstu, grafiki, wideo i audio na dole" width="2880" height="1800">
+  <span class="mark" style="left:3%;top:24%">efekty do przeciągania</span>
+  <span class="mark" style="left:44%;top:30%">podgląd na żywo</span>
+  <span class="mark" style="left:30%;top:70%">oś czasu · 7 ścieżek</span>
+ </div>
+</div></header>
+
+<section id="funkcje"><div class="wrap">
+ <h2>Wszystko, czego potrzeba do filmu na YouTube i TikToka</h2>
+ <p class="sub">Najczęstsze rzeczy, które robi montażysta, masz pod jednym kliknięciem albo jednym przeciągnięciem.</p>
+ <div class="feat">
+  <div><b>NAPISY</b><h3>Napisy, które się ruszają</h3><p>13 stylów i 10 animacji, w tym karaoke słowo po słowie, dekodowanie i glitch. Auto-napisy tworzą się z wklejonego tekstu.</p></div>
+  <div><b>INTRA</b><h3>Intro i outro w sekundę</h3><p>Schemat, HUD, Odliczanie, Glitch, Kurtyna, Terminal i Uderzenie. Outro ma ekran końcowy z przyciskiem „Subskrybuj”.</p></div>
+  <div><b>EFEKTY</b><h3>Przeciągnij na klip</h3><p>8 przejść, 9 filtrów, ruch kamery, prędkość od 0,25× do 4×, winieta, ziarno, VHS i pasy kinowe.</p></div>
+  <div><b>KOMPOZYCJA</b><h3>Obraz w obrazie i green screen</h3><p>Ustaw klip w rogu jednym kliknięciem i usuń zielone tło. Skalujesz, obracasz i zaokrąglasz rogi.</p></div>
+  <div><b>GRAFIKA</b><h3>Strzałki, ramki, wskaźniki</h3><p>Kształty rysują się z animacją: narożniki, celownik, zakreślacz i pasek postępu.</p></div>
+  <div><b>PRECYZJA</b><h3>Narzędzia jak w studiu</h3><p>Kod czasowy co do klatki, histogram, strefy bezpieczne, znaczniki, przyciąganie i paleta poleceń ⌘K.</p></div>
+ </div>
+ <div class="big">
+  <div><strong>7</strong><span>ścieżek na osi czasu</span></div>
+  <div><strong>8</strong><span>szablonów intra i outra</span></div>
+  <div><strong>1080p</strong><span>eksport MP4 i WebM</span></div>
+  <div><strong>0 B</strong><span>wysłanych na serwer</span></div>
+ </div>
+</div></section>
+
+<section id="mac"><div class="wrap">
+ <h2>Instalacja na Macu</h2>
+ <p class="sub">Aplikacja nie ma płatnego podpisu Apple, dlatego za pierwszym razem macOS zapyta, czy na pewno chcesz ją otworzyć.</p>
+ <div class="steps">
+  <div><h3>Pobierz .dmg</h3><p><a href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-arm64.dmg">Kadr-arm64.dmg</a> dla Maców M1, M2, M3 i M4 albo <a href="https://github.com/TechnikTomek/kadr/releases/latest/download/Kadr-x64.dmg">Kadr-x64.dmg</a> dla Maców z procesorem Intel.</p></div>
+  <div><h3>Przeciągnij do Aplikacji</h3><p>Otwórz plik .dmg i przeciągnij ikonę Kadru do folderu Aplikacje.</p></div>
+  <div><h3>Zezwól na otwarcie</h3><p>Jeśli macOS zablokuje aplikację, otwórz Ustawienia systemowe → Prywatność i ochrona → Otwórz mimo to. Możesz też wpisać w Terminalu:</p><pre>xattr -dr com.apple.quarantine /Applications/Kadr.app</pre></div>
+ </div>
+</div></section>
+
+<section><div class="wrap split">
+ <div>
+  <h2>Skróty, które przyspieszają pracę</h2>
+  <p class="sub" style="margin-bottom:0">Klawiatura w stylu profesjonalnych montażówek. Każdą akcję znajdziesz też w palecie poleceń.</p>
+ </div>
+ <div class="keys">
+  <kbd>⌘K</kbd><span>paleta poleceń</span>
+  <kbd>Spacja</kbd><span>odtwórz / pauza</span>
+  <kbd>J K L</kbd><span>sekunda wstecz / pauza / sekunda naprzód</span>
+  <kbd>S</kbd><span>podziel klip w miejscu głowicy</span>
+  <kbd>M</kbd><span>znacznik</span>
+  <kbd>⇧ Delete</kbd><span>usuń i zamknij lukę</span>
+  <kbd>⌘E</kbd><span>eksport filmu</span>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <span>KADR 2.1</span><a href="app/">Edytor w przeglądarce</a><a href="https://github.com/TechnikTomek/kadr/releases">Wydania</a><a href="https://github.com/TechnikTomek/kadr">Kod na GitHubie</a>
+</div></footer>
+</body>
+</html>
