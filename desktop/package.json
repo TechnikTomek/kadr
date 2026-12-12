@@ -3,10 +3,11 @@
   "productName": "Kadr",
   "version": "2.1.0",
   "description": "Kadr – edytor wideo",
+  "author": "TechnikTomek",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --mac dmg --publish never"
+    "dist": "electron-builder --mac dmg --arm64 --x64 --publish never"
   },
   "devDependencies": {
     "electron": "33.2.1",
