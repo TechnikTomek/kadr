@@ -29,7 +29,7 @@ xattr -dr com.apple.quarantine /Applications/Kadr.app
 
 ## Budowanie
 
-Plik `.dmg` buduje się sam w GitHub Actions po wypchnięciu taga `v*`. Lokalnie, na Macu:
+Plik `.dmg` buduje się sam w GitHub Actions po każdej zmianie w `app/` lub `desktop/` na gałęzi `main`. Wersję ustawiasz w `desktop/package.json`. Lokalnie, na Macu:
 
 ```bash
 cd desktop && mkdir -p app && cp ../app/index.html app/ && npm install && npm run dist
