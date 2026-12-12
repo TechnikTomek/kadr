@@ -37,6 +37,17 @@ cd desktop && mkdir -p app && cp ../app/index.html app/ && npm install && npm ru
 
 Asystent AI działa tylko w wersji Kadr otwartej w Claude. W przeglądarce i w aplikacji `.dmg` cała reszta działa normalnie.
 
+## Interfejs w stylu CapCut (2.4)
+
+- Pionowy pasek kategorii po lewej: Media, Audio, Tekst, Naklejki, Intro, Efekty, Pro, AI.
+- Biblioteka efektów dźwiękowych generowanych w przeglądarce (whoosh, beep, uderzenie, riser, klik, glitch, dzwonek, pisanie na klawiaturze).
+- Naklejki: emoji i etykiety NEW, LIVE, REC, BETA, SALE.
+- Efekty jako kafelki z ikonami, filtry z podglądem koloru.
+- Pasek narzędzi z ikonami, odbicie lustrzane, obrót o 90°, przyciski zoomu i pełny ekran podglądu (F).
+- Panel właściwości podzielony na zakładki: Podstawowe, Audio, Kolor, Efekty, Animacja.
+
+Ikony: [icons8.com](https://icons8.com) (pakiet iOS Outlined), osadzone w pliku, więc edytor działa offline.
+
 ## Kadr Pro i Windows (2.3)
 
 - **Kadr Pro**: płatne rozszerzenie odblokowywane kodem licencji w zakładce Pro. Dodaje klatkami kluczowymi, gradacją kolorów, warstwami korekcyjnymi, maskami, trybami mieszania, EQ, limiterem, wyciszaniem muzyki pod głosem i eksportem do 4K / 60 kl./s.

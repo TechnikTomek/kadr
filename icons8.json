@@ -1,0 +1,218 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "ios7",
+    "sizes": [
+      18,
+      22
+    ],
+    "color": "currentColor",
+    "format": "png-48 base64, CSS mask",
+    "items": {
+      "media": {
+        "id": "35090",
+        "commonName": "video"
+      },
+      "audio": {
+        "id": "381",
+        "commonName": "music"
+      },
+      "text": {
+        "id": "bkvFLltNGV8a",
+        "commonName": "text"
+      },
+      "gfx": {
+        "id": "56574",
+        "commonName": "sticker"
+      },
+      "intro": {
+        "id": "9683",
+        "commonName": "clapperboard"
+      },
+      "fx": {
+        "id": "626",
+        "commonName": "fantasy"
+      },
+      "ai": {
+        "id": "KQfGcnxd2gfU",
+        "commonName": "electronic-brain"
+      },
+      "pro": {
+        "id": "12566",
+        "commonName": "crown"
+      },
+      "split": {
+        "id": "32",
+        "commonName": "cut"
+      },
+      "del": {
+        "id": "11705",
+        "commonName": "delete"
+      },
+      "ripple": {
+        "id": "11361",
+        "commonName": "delete-column"
+      },
+      "dup": {
+        "id": "30",
+        "commonName": "copy"
+      },
+      "mark": {
+        "id": "25157",
+        "commonName": "bookmark-ribbon"
+      },
+      "snap": {
+        "id": "3017",
+        "commonName": "magnet"
+      },
+      "fit": {
+        "id": "37821",
+        "commonName": "fit-to-width"
+      },
+      "flip": {
+        "id": "1001",
+        "commonName": "flip-horizontal"
+      },
+      "rot": {
+        "id": "37213",
+        "commonName": "rotate"
+      },
+      "zout": {
+        "id": "717",
+        "commonName": "zoom-out"
+      },
+      "zin": {
+        "id": "715",
+        "commonName": "zoom-in"
+      },
+      "full": {
+        "id": "38033",
+        "commonName": "full-screen"
+      },
+      "basic": {
+        "id": "18636",
+        "commonName": "sorting-options"
+      },
+      "vol": {
+        "id": "2795",
+        "commonName": "high-volume"
+      },
+      "color": {
+        "id": "25729",
+        "commonName": "color-palette"
+      },
+      "anim": {
+        "id": "y970hF5zMqWz",
+        "commonName": "bouncing-ball"
+      },
+      "open": {
+        "id": "843",
+        "commonName": "folder-invoices"
+      },
+      "save": {
+        "id": "18765",
+        "commonName": "save"
+      },
+      "undo": {
+        "id": "3059",
+        "commonName": "undo"
+      },
+      "redo": {
+        "id": "3060",
+        "commonName": "redo"
+      },
+      "cmd": {
+        "id": "419",
+        "commonName": "console"
+      },
+      "inst": {
+        "id": "2884",
+        "commonName": "laptop"
+      },
+      "exp": {
+        "id": "2659",
+        "commonName": "export"
+      },
+      "guide": {
+        "id": "11355",
+        "commonName": "grid"
+      },
+      "hist": {
+        "id": "15",
+        "commonName": "bar-chart"
+      },
+      "cam": {
+        "id": "5376",
+        "commonName": "camera"
+      },
+      "start": {
+        "id": "411",
+        "commonName": "skip-to-start"
+      },
+      "prev": {
+        "id": "1806",
+        "commonName": "back"
+      },
+      "play": {
+        "id": "398",
+        "commonName": "play"
+      },
+      "pause": {
+        "id": "403",
+        "commonName": "pause"
+      },
+      "next": {
+        "id": "61",
+        "commonName": "forward"
+      },
+      "loop": {
+        "id": "413",
+        "commonName": "repeat"
+      },
+      "plus": {
+        "id": "1501",
+        "commonName": "plus"
+      },
+      "close": {
+        "id": "46",
+        "commonName": "delete-sign"
+      },
+      "trans": {
+        "id": "7039",
+        "commonName": "transition-both-directions"
+      },
+      "motion": {
+        "id": "624",
+        "commonName": "documentary"
+      },
+      "img": {
+        "id": "53386",
+        "commonName": "image"
+      },
+      "speed": {
+        "id": "1737",
+        "commonName": "speedometer"
+      },
+      "grade": {
+        "id": "25945",
+        "commonName": "color-mode"
+      },
+      "mask": {
+        "id": "3981",
+        "commonName": "metamorphose"
+      },
+      "blend": {
+        "id": "727",
+        "commonName": "layers"
+      },
+      "wave": {
+        "id": "1893",
+        "commonName": "audio-wave"
+      },
+      "send": {
+        "id": "2837",
+        "commonName": "sent"
+      }
+    }
+  }
+}
